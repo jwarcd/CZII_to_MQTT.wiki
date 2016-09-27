@@ -55,4 +55,13 @@ Typical Function Codes:
          First 3 bytes of data are register to write
          Following bytes are data to write
 
+###Example Data: 
 
+9 0   1 0   3   0 0 11   0 9 1   213 184
+		
+Destination	= 9
+		Source 		= 1
+		Data Length = 3
+		Function 	= 11 (Read Request)
+		Data 		= 0 9 1
+		Checksum 	= 213 184
