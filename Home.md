@@ -72,7 +72,7 @@ Request from Zone 1 Master to the CZII Controller for the data in Table 9 Row 1.
 
 Response from CZII Controller to the Zone 1 Master with the data from Table 9 Row 1.
 
-1 0{nbsp}{nbsp}9 0{nbsp}{nbsp}11{nbsp}{nbsp} 0 0 6{nbsp}{nbsp} 0 9 1 255 255 255 255 255 255 255 255{nbsp}{nbsp} 52 154.
+1 0{sp}{sp}9 0{sp}{sp}11{sp}{sp} 0 0 6{sp}{sp} 0 9 1 255 255 255 255 255 255 255 255{nbsp}{nbsp} 52 154.
 
     Destination	= 1 (Zone 1 Master)
     Source = 9 (CZII Controller)
