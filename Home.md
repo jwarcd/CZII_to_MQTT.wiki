@@ -58,11 +58,24 @@ Typical Function Codes:
 ##Example Data: 
 
 ###Read Request
+
 9 0   1 0   3   0 0 11   0 9 1   213 184	
+
     Destination	= 9 (CZII Controller)
     Source = 1 (Zone 1 Master)
     Data Length = 3
     Function = 11 (Read Request)
     Data = 0 9 1 (Table 9, Row 1)
+    Checksum = 213 184
+
+Response
+
+1 0 9 0 11 0 0 6 0 9 1 255 255 255 255 255 255 255 255 52 154.
+
+    Destination	= 1 (Zone 1 Master)
+    Source = 9 (CZII Controller)
+    Data Length = 11 
+    Function = 6 (Reponse)
+    Data = 0 9 1 (Table 9, Row 1) 255 255 255 255 255 255 255 255
     Checksum = 213 184
 
