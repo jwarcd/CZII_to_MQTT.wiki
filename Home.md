@@ -1,9 +1,6 @@
-#Home
-
-
 ##Carrier Comfort Zone || (CZII) Serial Protocol
 
-###Data frame structure:
+###Frame structure:
 
 NOTE: CZII data struction is very similar to the Carrier Infinity protocol, see: https://github.com/nebulous/infinitude/wiki/Infinity-serial-protocol.  The Infinity protocol seems to be an evolution of the CZII protocol.  Much of the info below is 
 
