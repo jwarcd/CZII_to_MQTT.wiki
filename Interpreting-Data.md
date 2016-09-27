@@ -5,7 +5,7 @@ The first three bytes of the data refer to a "register" which represents a table
 
 Some example data (checksums omitted):
 
-    // Zone 1 Master writing to CZII Controller Table 9, Row 1 the value "128"
+    // Zone 1 Master writing to CZII Controller Table 9, Row 5 the value "128"
     9 0   1 0   4    0 0 12  0 9 5 128
     // Ack response "0" from CZII Controller to Zone 1 Master 
     1 0   9 0   1    0 0 6   0  
