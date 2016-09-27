@@ -5,10 +5,14 @@ The first three bytes of the data refer to a "register" which represents a table
 
 Some example data (checksums omitted):
 
-    9 0   1 0   4    0 0 12  0 9 5 128        // Master Zone 1 writing to CZII Controller Table 9, Row 1 the value "128"
-    1 0   9 0   1    0 0 6   0 
+    // Zone 1 Master writing to CZII Controller Table 9, Row 1 the value "128"
+    9 0   1 0   4    0 0 12  0 9 5 128
+    // Ack response "0" from CZII Controller to Zone 1 Master 
+    1 0   9 0   1    0 0 6   0  
 
-    2 0   1 0   3    0.0.11  0 2 3 
-    1 0   2 0   13   0.0.6   0 2 3 1 0 0 0 4 69 68 66 78 0
+    // Request from Zone 1 Master to Zone 2 for Table 2, Row 3 data
+    2 0   1 0   3    0 0 11  0 2 3            
+    // Response from Zone 2 to Zone 1 Master with data "1 0 0 0 4 69 68 66 78 0" 
+    1 0   2 0   13   0 0 6   0 2 3 1 0 0 0 4 69 68 66 78 0
 
 
