@@ -61,7 +61,7 @@ Data values in Decimal.
 
 Request from Zone 1 Master to the CZII Controller for the data in Table 9 Row 1.
 
-9 0   1 0   3   0 0 11   0 9 1   213 184	
+    9 0   1 0   3   0 0 11   0 9 1   213 184	
 
     Destination	= 9 (CZII Controller)
     Source = 1 (Zone 1 Master)
@@ -72,7 +72,7 @@ Request from Zone 1 Master to the CZII Controller for the data in Table 9 Row 1.
 
 Response from CZII Controller to the Zone 1 Master with the data from Table 9 Row 1.
 
-1 0&#160;&#160;9 0 11 0 0 6 0 9 1 255 255 255 255 255 255 255 255 52 154.
+    1 0   9 0   11   0 0 6   0 9 1 255 255 255 255 255 255 255 255    52 154.
 
     Destination	= 1 (Zone 1 Master)
     Source = 9 (CZII Controller)
