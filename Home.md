@@ -55,9 +55,13 @@ Typical Function Codes:
          First 3 bytes of data are register to write
          Following bytes are data to write
 
-##Example Data: 
+##Example Data:
+
+Data values in Decimal. 
 
 ###Read Request
+
+Request from Zone 1 Master to the CZII Controller for the data in Table 9 Row 1.
 
 9 0   1 0   3   0 0 11   0 9 1   213 184	
 
@@ -68,7 +72,7 @@ Typical Function Codes:
     Data = 0 9 1 (Table 9, Row 1)
     Checksum = 213 184
 
-Response
+Response from CZII Controller to the Zone 1 Master with the data from Table 9 Row 1.
 
 1 0 9 0 11 0 0 6 0 9 1 255 255 255 255 255 255 255 255 52 154.
 
