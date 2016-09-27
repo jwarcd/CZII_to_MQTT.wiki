@@ -55,7 +55,7 @@ Typical Function Codes:
 
 ##Example Data:
 
-Data values in Decimal. 
+Data values in Decimal. For a more detailed explanation of the data go to [[Interpreting Data]].
 
 ###Read Request
 
