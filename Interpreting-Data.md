@@ -1,5 +1,4 @@
-Note: The data format is somewhat similar to the Carrier Infinity data:  See: https://github.com/nebulous/infinitude/wiki/Infinity---interpreting-data
-
+Note: The data format is somewhat similar, but a very simplified version of the Carrier Infinity data format.  See: https://github.com/nebulous/infinitude/wiki/Infinity---interpreting-data
 
 The first three bytes of the data refer to a "register" which represents a table and row number. The high byte of the register relates to a table, and the low byte refers to a row in that table. 
 
