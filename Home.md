@@ -35,10 +35,10 @@ Frames are variable length, as defined in the packet header.  Frames are termina
 
 Note: It is possible that the source and destination addresses are only 1 byte, as it appears the second byte is always 0x00.  Also, the reserved bytes are unknown as to their function.  They are always 0x00.
 
-    Destination: Destination Device of the packet
-    Source:  Source Device of the packet (where the response will be sent)
+    Destination: Destination Device (Zone) of the packet
+    Source:  Source Device (Zone) of the packet (where the response will be sent)
     Length: Length in bytes of the data to follow
-    Function: Function of the packet – read/write/etc (more detail to follow)
+    Function: Function of the packet – read/write/etc.
     Checksum: CRC16 checksum on entire frame
 
 Typical Function Codes:
@@ -77,7 +77,7 @@ Response from CZII Controller to the Zone 1 Master with the data from Table 9 Ro
     Destination	= 1 (Zone 1 Master)
     Source = 9 (CZII Controller)
     Data Length = 11 
-    Function = 6 (Reponse)
+    Function = 6 (Response)
     Data = 0 9 1 (Table 9, Row 1) 255 255 255 255 255 255 255 255
     Checksum = 213 184
 
