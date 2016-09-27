@@ -45,6 +45,7 @@ It is possible that the source and destination addresses are only 1 byte, as it 
     Checksum: CRC16 checksum on entire frame
 
 Typical Function Codes:
+    
     6 (0x06) Response
          1 Byte Length, Data=0x00 – Seems to be an ACK to a write
          Variable Length > 3 bytes – a response to a read request
