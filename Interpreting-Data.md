@@ -58,11 +58,34 @@ Bytes 6-9: Unknown
 
     2.0  1.0  13  0.0.12  0.2.1.0.60.3.140.3.0.0.0.2.0.                       118.53
 
+Master Zone 1 sends to Zone 2 status info:
+
+Bytes 0,1 and 2: Table & Row
+
+Byte 3 : Unknown
+
+Byte 4: Humidity
+
+Bytes 5 and 6:  Outside Temperature
+The bytes (140) represent the outside temperature.  To get deg F convert the two bytes (2s compliment format) into decimal and divide by 16.
+
+Byte 7-12 : Unknown
 
 ###Row 2
 
     2.0  1.0  10  0.0.12  0.2.2.0.0.0.0.67.77.0.                              9.79
 
+Master Zone 1 sends data to Zone 2:
+
+Bytes 0,1 and 2: Table & Row
+
+Byte 3-6 : Unknown
+
+Byte 7: Zone Heat set point (deg F)
+
+Byte 8: Zone Cool set point (deg F)
+
+Byte 9 : Unknown
 
 ###Row 3
 
