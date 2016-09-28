@@ -1,4 +1,4 @@
-##Carrier Comfort Zone || (CZII) Serial Protocol
+##Carrier Comfort Zone II (CZII) Serial Protocol
 
 ###Frame structure:
 
