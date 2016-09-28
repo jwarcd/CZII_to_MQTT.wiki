@@ -84,3 +84,7 @@ Response from CZII Controller to the Zone 1 Master with the data from Table 9 Ro
     Data = 0 9 1 (Table 9, Row 1) 255 255 255 255 255 255 255 255
     Checksum = 213 184
 
+##Other Sources of Info
+
+https://github.com/nebulous/infinitude
+http://hvac-talk.com/vbb/showthread.php?204152-Carrier-Comfort-Zone-II-packet-data&s=a3d368feb2d739579a051a7946d2453b
