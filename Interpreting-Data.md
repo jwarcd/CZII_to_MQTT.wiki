@@ -31,6 +31,10 @@ Some example data (checksums omitted):
     9.0  1.0  3   0.0.11  0.9.3.                                              84.121
     1.0  9.0  10  0.0.6   0.9.3.195.3.136.71.255.0.0.                         158.201
 
+Outside Temperature
+
+Bytes 4 and 5 (3.136) of the data above represent the outside temperature.  To get deg F convert the two bytes (2s compliment format) into decimal and divide by 16.
+
 ###Row 4
 
     9.0  1.0  11  0.0.12  0.9.4.15.0.0.0.0.0.0.0.                             119.181
