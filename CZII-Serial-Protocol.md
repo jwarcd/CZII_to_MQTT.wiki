@@ -86,5 +86,6 @@ Response from CZII Controller to the Zone 1 Master with the data from Table 9 Ro
 
 ##Other Sources of Info
 
-https://github.com/nebulous/infinitude
-http://hvac-talk.com/vbb/showthread.php?204152-Carrier-Comfort-Zone-II-packet-data&s=a3d368feb2d739579a051a7946d2453b
+[Carrier Infinity Protocol](https://github.com/nebulous/infinitude)
+
+[CZII Protocol Discusion](http://hvac-talk.com/vbb/showthread.php?204152-Carrier-Comfort-Zone-II-packet-data&s=a3d368feb2d739579a051a7946d2453b)
