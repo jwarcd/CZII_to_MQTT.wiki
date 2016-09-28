@@ -69,6 +69,19 @@ Bytes 6-9: Unknown
     2.0  1.0  3   0.0.11  0.2.3.                                              118.109
     1.0  2.0  13  0.0.6   0.2.3.0.0.0.0.4.120.71.67.77.0.                     124.193
 
+Zone 2 responds to Master Zone 1 with status info:
+
+Bytes 0,1 and 2: Table & Row
+
+Byte 3-6 : Unknown
+
+Bytes 7 and 8: Zone Temp?  The bytes (3.136) represent the outside temperature. To get deg F convert the two bytes (2s compliment format) into decimal and divide by 16.
+
+Byte 9: Zone Temperature (deg F)
+
+Byte 10: Zone Heat set point (deg F)
+
+Byte 12: Zone Cool set point (deg F)
 
 ##Table 1
 
