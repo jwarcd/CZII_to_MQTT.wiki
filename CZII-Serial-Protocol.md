@@ -53,8 +53,7 @@ Typical Function Codes:
          First 3 bytes of data are register to write
          Following bytes are data to write
     21 (0x15) Error
-         1 Byte Length, Data=0x0A
-         Probably an error response
+         1 Byte Length, Data=0x00
 
 ##Example Data:
 
