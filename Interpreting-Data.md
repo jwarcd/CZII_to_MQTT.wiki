@@ -2,16 +2,18 @@ Note: The data format is somewhat similar, but a very simplified version of the 
 
 The first three bytes of the data refer to a "register" which represents a table and row number. The high byte of the register relates to a table, and the low byte refers to a row in that table. A dot "." is used as a delimiter between bytes.
 
+Zone 1 is the master controller in a CZII system.
+
 Some example data (checksums omitted):
 
     // Zone 1 Master writing to CZII Controller Table 9, Row 5 the value "128"
     9.0   1.0   4    0.0.12  0.9.5.128
-    // Ack response "0" from CZII Controller to Zone 1 Master 
+    // Ack response "0" from CZII Controller to Zone 1 
     1.0   9.0   1    0.0.6   0  
 
-    // Request from Zone 1 Master to Zone 2 for Table 2, Row 3 data
+    // Request from Zone 1 to Zone 2 for Table 2, Row 3 data
     2.0   1.0   3    0.0.11  0.2.3            
-    // Response from Zone 2 to Zone 1 Master with data "1 0 0 0 4 69 68 66 78 0" 
+    // Response from Zone 2 to Zone 1 with data "1 0 0 0 4 69 68 66 78 0" 
     1.0   2.0   13   0.0.6   0.2.3.1.0.0.0.4.69.68.66.78.0
 
 ## Table 9
@@ -58,7 +60,7 @@ Bytes 6-9: Unknown
 
     2.0  1.0  13  0.0.12  0.2.1.0.60.3.140.3.0.0.0.2.0.                       118.53
 
-Master Zone 1 sends to Zone 2 status info:
+Zone 1 sends to Zone 2 status info:
 
 Bytes 0,1 and 2: Table & Row
 
@@ -75,7 +77,7 @@ Byte 7-12 : Unknown
 
     2.0  1.0  10  0.0.12  0.2.2.0.0.0.0.67.77.0.                              9.79
 
-Master Zone 1 sends data to Zone 2:
+Zone 1 sends data to Zone 2:
 
 Bytes 0,1 and 2: Table & Row
 
@@ -92,7 +94,7 @@ Byte 9 : Unknown
     2.0  1.0  3   0.0.11  0.2.3.                                              118.109
     1.0  2.0  13  0.0.6   0.2.3.0.0.0.0.4.120.71.67.77.0.                     124.193
 
-Zone 2 responds to Master Zone 1 with status info:
+Zone 2 responds to Zone 1 with status info:
 
 Bytes 0,1 and 2: Table & Row
 
@@ -108,7 +110,7 @@ Byte 12: Zone Cool set point (deg F)
 
 ##Table 1
 
-Table 1 messages are not normally transmitted on the CZII communication bus during normal use, but if a request is sent to the Zone 1 master it will respond with data for rows 1-34.
+Table 1 messages are not normally transmitted on the CZII communication bus during normal use, but if a request is sent to Zone 1 it will respond with data for rows 1-34.
 
 ###Row 1
 
@@ -140,7 +142,7 @@ Table 1 messages are not normally transmitted on the CZII communication bus duri
     1.0  3.0  3   0.0.11  0.1.6.  160.186
     3.0  1.0  16  0.0.6   0.1.6.0.0.4.98.61.0.0.0.0.0.0.10.6.  239.112
 
-Master Zone 1 sends to Zone 3 data:
+Zone 1 sends to Zone 3 data:
 
 Bytes 0,1 and 2: Table & Row
 
