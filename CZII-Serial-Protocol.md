@@ -47,10 +47,10 @@ Typical Function Codes:
          1 Byte Length, Data=0x00 – Seems to be an ACK to a write
          Variable Length > 3 bytes – a response to a read request
     11 (0x0B) Read Request
-         3 byte Length, Data=register of data to get
+         3 byte Length, Data=Table and row of data to get
     12 (0x0C) Write Request
          Variable Length > 3 bytes
-         First 3 bytes of data are register to write
+         First 3 bytes of data are table and row to write to
          Following bytes are data to write
     21 (0x15) Error
          1 Byte Length, Data=0x00
