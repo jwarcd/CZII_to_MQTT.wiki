@@ -113,7 +113,6 @@ Byte 12: Zone Cool set point (deg F)
     1.0  3.0  3   0.0.11  0.1.1  225.120.
     3.0  1.0  19  0.0.6   0.1.1.0.240.0.207.0.240.0.240.0.240.0.240.0.240.0.240.  22.253
 
-
 ###Row 2
 
     1.0  3.0  3   0.0.11  0.1.2.  161.121
@@ -138,6 +137,21 @@ Byte 12: Zone Cool set point (deg F)
 
     1.0  3.0  3   0.0.11  0.1.6.  160.186
     3.0  1.0  16  0.0.6   0.1.6.0.0.4.98.61.0.0.0.0.0.0.10.6.  239.112
+
+Master Zone 1 sends to Zone 2 status info:
+
+Bytes 0,1 and 2: Table & Row
+
+Byte 3-4 : Unknown
+
+Bytes 5 and 6:  Zone 1 Temperature
+The bytes (4.98) represent the outside temperature.  To get deg F convert the two bytes (2s compliment format) into decimal and divide by 16.
+
+Byte 7 : LAT temperature deg F ???
+
+Byte 7-13 : Unknown
+
+Byte 14-15 : Seems to be time. High byte is Minutes, low byte is seconds. 
 
 ###Row 7
 
