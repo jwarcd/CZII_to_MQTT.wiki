@@ -108,6 +108,8 @@ Byte 12: Zone Cool set point (deg F)
 
 ##Table 1
 
+Table 1 messages are not normally transmitted on the CZII communication bus during normal use, but if a request is sent to the Zone 1 master it will respond with data for rows 1-34.
+
 ###Row 1
 
     1.0  3.0  3   0.0.11  0.1.1  225.120.
@@ -147,11 +149,11 @@ Byte 3-4 : Unknown
 Bytes 5 and 6:  Zone 1 Temperature
 The bytes (4.98) represent the outside temperature.  To get deg F convert the two bytes (2s compliment format) into decimal and divide by 16.
 
-Byte 7 : LAT temperature deg F ???
+Byte 7 : Zone 1 Humidity
 
 Byte 7-13 : Unknown
 
-Byte 14-15 : Seems to be time. High byte is Minutes, low byte is seconds. 
+Byte 14-15 : Seems to be a time value. High byte is Minutes, low byte is seconds. 
 
 ###Row 7
 
