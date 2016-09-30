@@ -138,7 +138,7 @@ Byte 12: Zone Cool set point (deg F)
     1.0  3.0  3   0.0.11  0.1.6.  160.186
     3.0  1.0  16  0.0.6   0.1.6.0.0.4.98.61.0.0.0.0.0.0.10.6.  239.112
 
-Master Zone 1 sends to Zone 2 status info:
+Master Zone 1 sends to Zone 3 data:
 
 Bytes 0,1 and 2: Table & Row
 
