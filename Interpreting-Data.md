@@ -69,7 +69,7 @@ Byte 3 : Bit mask of furnace state?
   <tr>
     <th>DeHumidify</th>
     <th>Humidify</th>
-    <th>Fan</th>
+    <th>Fan State (G)</th>
     <th>Reversing Valve</th>
     <th>Aux Heat Stage 2 (W2)</th>
     <th>Aux Heat Stage 1 (W1)</th>
