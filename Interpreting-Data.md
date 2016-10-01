@@ -56,13 +56,16 @@ Bytes 6-9: Unknown
 Zone 1 sends to Zone 2 status info:
 
 Bytes 0,1 and 2: Table & Row
-Byte 4 : Bit mask of furnace state?
+Byte 3 : Bit mask of furnace state?
 
     Fan Off             (128) (80) (1000 0000)
     Fan On              (160) (A0) (1010 0000)
     Fan On, Heat On     (161) (A1) (1010 0001)
 
-<table>
+<table>  
+  <tr>
+    <th colspan="8">Byte 3</th>
+  </tr>
   <tr>
     <th>DeHumidify</th>
     <th>Humidify</th>
