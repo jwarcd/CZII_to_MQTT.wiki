@@ -53,6 +53,38 @@ Bytes 6-9: Unknown
     9.0  1.0  4   0.0.12  0.9.5.128.                                          142.217
     1.0  9.0  1   0.0.6   0.                                                  170.240
 
+Zone 1 sends to Zone 2 status info:
+
+Bytes 0,1 and 2: Table & Row
+Byte 4 : Bit mask of furnace state?
+
+    Fan Off             (128) (80) (1000 0000)
+    Fan On              (160) (A0) (1010 0000)
+    Fan On, Heat On     (161) (A1) (1010 0001)
+
+<table>
+  <tr>
+    <th>DeHumidify</th>
+    <th>Humidify</th>
+    <th>Fan</th>
+    <th>Reversing Valve</th>
+    <th>Aux Heat Stage 2 (W2)</th>
+    <th>Aux Heat Stage 1 (W1)</th>
+    <th>Compressor Stage 2 (Y2)</th>
+    <th>Compressor Stage 1 (Y1)</th>
+  </tr>
+  <tr>
+    <td>1 bit</td>
+    <td>1 bit</td>
+    <td>1 bit</td>
+    <td>1 bit</td>
+    <td>1 bit</td>
+    <td>1 bit</td>
+    <td>1 bit</td>
+    <td>1 bit</td>
+  </tr>
+</table>
+
 
 ##Table 2
 
