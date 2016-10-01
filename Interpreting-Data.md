@@ -53,7 +53,7 @@ Bytes 6-9: Unknown
     9.0  1.0  4   0.0.12  0.9.5.128.                                          142.217
     1.0  9.0  1   0.0.6   0.                                                  170.240
 
-Zone 1 sends to Zone 2 status info:
+Zone 1 write to Zone 9 configuration info:
 
 Bytes 0,1 and 2: Table & Row
 Byte 3 : Bit mask of furnace state?
@@ -87,7 +87,6 @@ Byte 3 : Bit mask of furnace state?
     <td>1 bit</td>
   </tr>
 </table>
-
 
 ##Table 2
 
