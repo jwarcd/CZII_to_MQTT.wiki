@@ -40,12 +40,16 @@ Byte 3 : Unknown
 Bytes 4 and 5: Outside Temperature
 The bytes (3.136) represent the outside temperature.  To get deg F convert the two bytes (2s compliment format) into decimal and divide by 16.
 
-Bytes 6-9: Unknown
+Bytes 6: Leaving Air Temperature???
+
+Bytes 7-9: Unknown
 
 ###Row 4
 
     9.0  1.0  11  0.0.12  0.9.4.15.0.0.0.0.0.0.0.                             119.181
     1.0  9.0  1   0.0.6   0.                                                  170.240
+
+Damper Positions?
 
 ###Row 5
 
