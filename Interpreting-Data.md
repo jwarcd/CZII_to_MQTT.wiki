@@ -49,7 +49,9 @@ Bytes 7-9: Unknown
     9.0  1.0  11  0.0.12  0.9.4.15.0.0.0.0.0.0.0.                             119.181
     1.0  9.0  1   0.0.6   0.                                                  170.240
 
-Damper Positions?
+Bytes 0,1 and 2: Table & Row
+
+Bytes 3-10: Damper positions for Zones 1-8.  Value is from 0 (fully closed) to 15 (fully open).
 
 ###Row 5
 
