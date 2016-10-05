@@ -255,10 +255,9 @@ Byte 11 : Current heat setpoint
 
 Bytes 0,1 and 2: Table & Row
 
-Byte 3 : Day of Week?
+Byte 3 : Day of Week: Sun=0, Mon=1, Tue=2, Wed=3, Thur=4, Fri=5, Sat=6
 
 Byte 4,5,6 : Hour, Minute, Seconds
-
 
 
 ###Row 19
