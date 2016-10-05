@@ -239,7 +239,11 @@ Byte 14-15 : Seems to be a time value. High byte is Minutes, low byte is seconds
     1.0  8.0  3   0.0.11  0.1.16.                                             82.68
     8.0  1.0  19  0.0.6   0.1.16.82.77.76.76.76.76.76.76.67.67.68.68.68.68.68.68.  7.26
 
-Schedule?
+Bytes 0,1 and 2: Table & Row
+
+Byte 3 : Current cool setpoint
+
+Byte 11 : Current heat setpoint
 
 ###Row 17
     1.0  8.0  3   0.0.11  0.1.17.                                             147.132
