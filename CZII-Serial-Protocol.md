@@ -35,8 +35,8 @@ Frames are variable length, as defined in the packet header.  Frames are termina
 
 Note: It is possible that the source and destination addresses are only 1 byte, as it appears the second byte is always 0x00.  Also, the reserved bytes are unknown as to their function.  They are almost always 0x00.
 
-    Destination: Destination Device (Zone#) of the packet
-    Source:  Source Device (Zone#) of the packet (where the response will be sent)
+    Destination: Destination Device address (Zone#) of the packet
+    Source:  Source Device address (Zone#) of the packet (where the response will be sent)
     Length: Length in bytes of the data to follow
     Function: Function of the packet – read/write/etc.
     Checksum: CRC16 checksum on entire frame
