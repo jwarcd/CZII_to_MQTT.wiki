@@ -33,7 +33,7 @@ Some example data below (checksums omitted):
     9.0  1.0  3   0.0.11  0.9.3.                                            
     1.0  9.0  10  0.0.6   0.9.3.195.3.136.71.255.0.0.                       
 
-Bytes 0,1 and 2: Table & Row
+Bytes 0-2: Table & Row
 
 Byte 3 : Unknown
 
@@ -49,7 +49,7 @@ Bytes 7-9: Unknown
     9.0  1.0  11  0.0.12  0.9.4.15.0.0.0.0.0.0.0.                            
     1.0  9.0  1   0.0.6   0.                                                 
 
-Bytes 0,1 and 2: Table & Row
+Bytes 0-2: Table & Row
 
 Bytes 3-10: Damper positions for Zones 1-8.  Value is from 0 (fully closed) to 15 (fully open).
 
@@ -60,7 +60,7 @@ Bytes 3-10: Damper positions for Zones 1-8.  Value is from 0 (fully closed) to 1
 
 Zone 1 write to Zone 9 configuration info:
 
-Bytes 0,1 and 2: Table & Row
+Bytes 0-2: Table & Row
 
 Byte 3 : Bit mask of furnace state?
 
@@ -102,7 +102,7 @@ Byte 3 : Bit mask of furnace state?
 
 Zone 1 sends to Zone 2 status info:
 
-Bytes 0,1 and 2: Table & Row
+Bytes 0-2: Table & Row
 
 Byte 3 : Unknown
 
@@ -119,7 +119,7 @@ Byte 7-12 : Unknown
 
 Zone 1 sends data to Zone 2:
 
-Bytes 0,1 and 2: Table & Row
+Bytes 0-2: Table & Row
 
 Byte 3-6 : Unknown
 
@@ -136,7 +136,7 @@ Byte 9 : Unknown
 
 Zone 2 responds to Zone 1 with status info:
 
-Bytes 0,1 and 2: Table & Row
+Bytes 0-2: Table & Row
 
 Byte 3-6 : Unknown
 
@@ -184,7 +184,7 @@ Table 1 messages are not normally transmitted on the CZII communication bus duri
 
 Zone 1 sends to Zone 3 data:
 
-Bytes 0,1 and 2: Table & Row
+Bytes 0-2: Table & Row
 
 Byte 3-4 : Unknown
 
@@ -241,7 +241,7 @@ Byte 14-15 : Seems to be a time value. High byte is Minutes, low byte is seconds
 
 This row can be used to read and write the cooling/heating setpoints
 
-Bytes 0,1 and 2: Table & Row
+Bytes 0-2: Table & Row
 
 Bytes 3-10 : Zone1-Zone8 Current cooling setpoint
 
@@ -255,7 +255,7 @@ Bytes 11-18 : Zone1-Zone8 Current heat setpoint
     1.0  8.0  3   0.0.11  0.1.18.                                             
     8.0  1.0  7   0.0.6   0.1.18.3.22.33.47.                                
 
-Bytes 0,1 and 2: Table & Row
+Bytes 0-2: Table & Row
 
 Byte 3 : Day of Week: Sun=0, Mon=1, Tue=2, Wed=3, Thur=4, Fri=5, Sat=6
 
