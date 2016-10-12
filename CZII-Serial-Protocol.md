@@ -2,7 +2,7 @@
 
 ###Frame structure:
 
-NOTE: CZII data struction is very similar to the Carrier Infinity protocol, see: https://github.com/nebulous/infinitude/wiki/Infinity-serial-protocol.  The Infinity protocol seems to be an evolution of the CZII protocol.  Much of the info below is 
+NOTE: CZII data struction is somewhat similar to the Carrier Infinity protocol, see: https://github.com/nebulous/infinitude/wiki/Infinity-serial-protocol.  The Infinity protocol seems to be an evolution of the CZII protocol.  Much of the info below is 
 
 Frames are variable length, as defined in the packet header.  Frames are terminated with a CRC16 checksum, using the header and data for the checksum calculation.
 
