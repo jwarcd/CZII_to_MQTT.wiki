@@ -18,6 +18,8 @@ Some example data below (checksums omitted):
 
 ## Table 9
 
+Table 9 seems to be used to get status information from and to send commands to the CZII Controller (Address=9).
+
 ###Row 1
 
     9.0  1.0  3   0.0.11  0.9.1.                                             
@@ -96,6 +98,8 @@ Byte 3 : Bit mask of furnace state?
 
 ##Table 2
 
+Table 9 seems to be used by the Zone 1 Master (Address = 1) to get status information from and to send commands to the different Zones (Addresses = 2-8).
+
 ###Row 1
 
     2.0  1.0  13  0.0.12  0.2.1.0.60.3.140.3.0.0.0.2.0.                      
@@ -150,6 +154,7 @@ Byte 12: Zone Cool set point (deg F)
 
 ##Table 1
 
+Table 1 seems to be used to remotely control and to get status information from the Zone 1 Master (Address = 1).
 Table 1 messages are not normally transmitted on the CZII communication bus during normal use, but if a request is sent to Zone 1 it will respond with data for rows 1-34.
 
 ###Row 1
