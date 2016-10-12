@@ -42,7 +42,7 @@ Byte 3 : Unknown
 Bytes 4 and 5: Outside Temperature
 The bytes (3.136) represent the outside temperature.  To get deg F convert the two bytes (2s compliment format) into decimal and divide by 16.
 
-Bytes 6: Leaving Air Temperature???
+Bytes 6: Leaving Air Temperature from the air handler/furnace.
 
 Bytes 7-9: Unknown
 
