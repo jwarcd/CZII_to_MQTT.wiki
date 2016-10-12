@@ -4,7 +4,7 @@ The first three bytes of the data refer to a "register" which represents a table
 
 Zone 1 is the master controller in a CZII system.
 
-Some example data (checksums omitted):
+Some example data below (checksums omitted):
 
     // Zone 1 Master writing to CZII Controller Table 9, Row 5 the value "128"
     9.0   1.0   4    0.0.12  0.9.5.128
