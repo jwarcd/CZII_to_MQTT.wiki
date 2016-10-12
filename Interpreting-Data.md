@@ -113,7 +113,7 @@ Byte 3 : Unknown
 Byte 4: Humidity
 
 Bytes 5 and 6:  Outside Temperature
-The bytes (3.140) represent the outside temperature.  To get deg F convert the two bytes (2s compliment format) into decimal and divide by 16.
+The bytes (3.140) represent the outside temperature (56 deg F).  To get deg F convert the two bytes (2s compliment format) into a decimal and divide by 16.
 
 Byte 7-12 : Unknown
 
