@@ -98,7 +98,7 @@ Byte 3 : Bit mask of furnace state?
 
 ##Table 2
 
-Table 9 seems to be used by the Zone 1 Master (Address = 1) to get status information from and to send commands to the different Zones (Addresses = 2-8).
+Table 2 seems to be used by the Zone 1 Master (Address = 1) to get status information from and to send commands to the different Zones (Addresses = 2-8).
 
 ###Row 1
 
@@ -125,13 +125,16 @@ Zone 1 sends data to Zone 2:
 
 Bytes 0-2: Table & Row
 
-Byte 3-6 : Unknown
+Byte 3 : Hold?
+Byte 4 : Unknown
+Byte 5 : Out?
+Byte 6 : Unknown
 
 Byte 7: Zone Heat set point (deg F)
 
 Byte 8: Zone Cool set point (deg F)
 
-Byte 9 : Unknown
+Byte 9 : Zone 1 seems to set to 1 to save changes to Zone???
 
 ###Row 3
 
