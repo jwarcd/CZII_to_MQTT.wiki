@@ -292,7 +292,13 @@ Byte 4,5,6 : Hour, Minute, Seconds
 
 ###Row 24
     1.0  8.0  3   0.0.11  0.1.24.                                             
-    8.0  1.0  13  0.0.6   0.1.24.67.68.0.0.0.0.0.0.3.149.                    
+    8.0  1.0  13  0.0.6   0.1.24.67.68.0.0.0.0.0.0.3.149.   
+
+Bytes 0-2: Table & Row
+
+Bytes 3-10 : Current Zone Temperatures (deg F) (Zones 1-8)
+
+Bytes 11,12 : Unknown
 
 ###Row 25
     1.0  8.0  3   0.0.11  0.1.25.                                            
