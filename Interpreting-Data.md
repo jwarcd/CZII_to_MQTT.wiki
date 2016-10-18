@@ -126,8 +126,11 @@ Zone 1 sends data to Zone 2:
 Bytes 0-2: Table & Row
 
 Byte 3 : Hold?
+
 Byte 4 : Unknown
+
 Byte 5 : Out?
+
 Byte 6 : Unknown
 
 Byte 7: Zone Heat set point (deg F)
