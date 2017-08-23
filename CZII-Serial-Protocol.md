@@ -1,6 +1,6 @@
-##Carrier Comfort Zone II (CZII) Serial Protocol
+## Carrier Comfort Zone II (CZII) Serial Protocol
 
-###Frame structure:
+### Frame structure:
 
 NOTE: CZII data struction is somewhat similar to the Carrier Infinity protocol, see: https://github.com/nebulous/infinitude/wiki/Infinity-serial-protocol.  The Infinity protocol seems to be an evolution of the CZII protocol.  Much of the info below is 
 
@@ -55,11 +55,11 @@ Typical Function Codes:
     21 (0x15) Error
          1 Byte Length, Data=0x00
 
-##Example Data:
+## Example Data:
 
 Data values in Decimal. For a more detailed explanation of the data go to [[Interpreting Data]].
 
-###Read Request
+### Read Request
 
 Request from Zone 1 Master to the CZII Controller for the data in Table 9 Row 1.
 
@@ -83,7 +83,7 @@ Response from CZII Controller to the Zone 1 Master with the data from Table 9 Ro
     Data = 0 9 1 (Table 9, Row 1) 255 255 255 255 255 255 255 255
     Checksum = 52 154
 
-##Other Sources of Info
+## Other Sources of Info
 
 [Carrier Infinity Protocol](https://github.com/nebulous/infinitude)
 
