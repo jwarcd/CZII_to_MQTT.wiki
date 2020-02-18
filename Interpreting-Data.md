@@ -37,14 +37,44 @@ Table 9 seems to be used to get status information from and to send commands to 
 
 Bytes 0-2: Table & Row
 
-Byte 3 : Unknown
+Byte 3 : Panel option switch values
+
+<table>  
+  <tr>
+    <th colspan="8">Byte 3</th>
+  </tr>
+  <tr>
+    <th>Option Switch 1</th>
+    <th>Option Switch 2</th>
+    <th>Option Switch 3</th>
+    <th>Option Switch 4</th>
+    <th>Option Switch 5</th>
+    <th>Option Switch 6</th>
+    <th>Option Switch 7</th>
+    <th>Option Switch 8</th>
+  </tr>
+  <tr>
+    <td>0 = AC, 1 = HP</td>
+    <td>0 = 1 Speed, 1 = 2 Speed</td>
+    <td>0 = 1- or 2-Stage Heat (also called No Smart Staging), 1 = 3-Stage Heat (also called Smart Staging)</td>
+    <td>0 = Smart Recovery, 1 = Conventional Recovery</td>
+    <td>0 = Address 1, 1 = Address 2</td>
+    <td>0 = Normal, 1 = Installer Test</td>
+    <td>0 = Lo Temp Cool, 1 = Lo Temp Cool Off</td>
+    <td>0 = No Dual Fuel, 1 = Dual Fuel</td>
+  </tr>
+</table>
 
 Bytes 4 and 5: Outside Temperature
 The bytes (3.136) represent the outside temperature.  To get deg F convert the two bytes (2s compliment format) into decimal and divide by 16.
 
-Bytes 6: Leaving Air Temperature from the air handler/furnace.
+Byte 6: Leaving Air Temperature from the air handler/furnace.
 
-Bytes 7-9: Unknown
+Byte 7: HPT temperature (the temperature of the air leaving the indoor coil)
+
+Byte 8: Defrost W1 Input (0 = Off, 1 = On)
+
+Byte 9: Defrost W2 Input (0 = Off, 1 = On)
 
 ### Row 4
 
@@ -173,6 +203,16 @@ Table 1 messages are not normally transmitted on the CZII communication bus duri
     1.0  3.0  3   0.0.11  0.1.2.  
     3.0  1.0  17  0.0.6   0.1.2.6.2.0.79.3.10.0.1.2.2.243.100.1.160.  
 
+Bytes 0-2: Table & Row
+
+Byte 4 : Number of zones
+
+Byte 10 : Zone number whose information is currently displayed on the
+LCD screen
+
+Byte 12 : Current scheduled program (0 = Wake, 1 = Day, 2 = Eve, 3 = Sleep)
+for the zone indicated by byte 10
+
 ### Row 3
     
     1.0  3.0  3   0.0.11  0.1.3. 
@@ -222,6 +262,19 @@ Byte 14-15 : Seems to be a time value. High byte is Minutes, low byte is seconds
     1.0  3.0  3   0.0.11  0.1.9.  
     3.0  1.0  18  0.0.6   0.1.9.184.61.2.35.45.3.153.0.29.2.60.128.240.0.0.  
 
+Bytes 0-2: Table & Row
+
+Byte 3 : Same as row 17, byte 3?
+
+Byte 4 : Humidify setpoint
+
+Byte 6 : Outside humidity
+
+Bytes 8-9 : Outside temperature? To get deg F convert the two bytes
+(2s compliment format) into decimal and divide by 16.
+
+Byte 13 : Dehumidify setpoint
+
 ### Row 10
     1.0  8.0  3   0.0.11  0.1.10.                                            
     8.0  1.0  19  0.0.6   0.1.10.0.240.0.207.0.0.0.0.0.0.0.0.0.0.0.0.         
@@ -230,9 +283,73 @@ Byte 14-15 : Seems to be a time value. High byte is Minutes, low byte is seconds
     1.0  8.0  3   0.0.11  0.1.11.                                             
     8.0  1.0  19  0.0.6   0.1.11.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.             
 
+This row has the zone calibration offsets. Each offset is two bytes in
+2s complement format (0.5 = +5, 0.0 = 0, 255.255 = -1, 255.251 = -5).
+
+Bytes 0-2: Table & Row
+
+Bytes 3-4 : Zone 1
+
+Bytes 5-6 : Zone 2
+
+etc.
+
 ### Row 12
     1.0  8.0  3   0.0.11  0.1.12.                                            
     8.0  1.0  17  0.0.6   0.1.12.1.0.0.0.0.0.0.0.0.0.0.0.0.0.                
+
+Bytes 0-2: Table & Row
+
+Byte 4 : Operating mode: 0 = Heat, 1 = Cool, 2 = Auto, 3 = E Heat, 4 = Off
+
+Byte 6 : The effective mode (0 = Heat, 1 = Cool) when the mode is set
+to Auto
+
+Byte 9 : Temporary setpoint bitmask. This is a list of zones that are
+currently using a temporary setpoint. They will keep this temporary
+setpoint until the next scheduled change, and then automatically
+resume the pre-programmed schedule. Each bit is set to 0 normally, or
+1 if the corresponding zone is using a temporary setpoint. If ALL mode
+is in effect, the Zone 1 setting applies to all zones, and the other
+bits are ignored.
+
+<table>
+  <tr>
+    <th colspan="8">Byte 9</th>
+  </tr>
+  <tr>
+    <th>Bit 7 (0x80)</th>
+    <th>Bit 6 (0x40)</th>
+    <th>Bit 5 (0x20)</th>
+    <th>Bit 4 (0x10)</th>
+    <th>Bit 3 (0x08)</th>
+    <th>Bit 2 (0x04)</th>
+    <th>Bit 1 (0x02)</th>
+    <th>Bit 0 (0x01)</th>
+  </tr>
+  <tr>
+    <td>Zone 8</td>
+    <td>Zone 7</td>
+    <td>Zone 6</td>
+    <td>Zone 5</td>
+    <td>Zone 4</td>
+    <td>Zone 3</td>
+    <td>Zone 2</td>
+    <td>Zone 1</td>
+  </tr>
+</table>
+
+Byte 10 : HOLD mode bitmask. Exactly the same semantics as byte 9, but
+for HOLD mode. When a zone is in HOLD mode, it will ignore all
+scheduled changes and keep the current setpoint forever. As before, if
+ALL mode is in effect, the Zone 1 setting applies to all zones, and
+the other bits are ignored.
+
+Byte 12 : OUT mode bitmask. Exactly the same again, but for OUT mode.
+When a zone is in OUT mode, the display shows "--" and it uses heating
+and cooling setpoints of 60 and 85, respectively.
+
+Byte 15 : ALL mode: 1 = ALL mode (zone 1 setpoints are used for all zones), 0 = Normal
 
 ### Row 13
     1.0  8.0  3   0.0.11  0.1.13.                                            
@@ -250,7 +367,11 @@ Byte 14-15 : Seems to be a time value. High byte is Minutes, low byte is seconds
 
     8.0  1.0  19  0.0.6   0.1.16.82.77.76.76.76.76.76.76.67.67.68.68.68.68.68.68. 
 
-This row can be used to read and write the cooling/heating setpoints
+This row can be used to read and write the cooling/heating setpoints.
+Note that if you want your setpoint changes to stick, each changed
+zone must be in either HOLD mode or temporary setpoint mode (see row
+12). Otherwise any changes will quickly be reverted back to the
+programmed setpoint for the active schedule.
 
 Bytes 0-2: Table & Row
 
@@ -261,6 +382,56 @@ Bytes 11-18 : Zone1-Zone8 Current heat setpoint
 ### Row 17
     1.0  8.0  3   0.0.11  0.1.17.                                            
     8.0  1.0  19  0.0.6   0.1.17.184.3.4.3.1.3.3.2.150.0.0.0.0.0.0.240.      
+
+This row has mostly configuration parameters that are set by the
+installer. It's fine to change the fan setting (byte 3, bit 2; this is
+set by the Fan button on the thermostat) but otherwise these are
+dangerous. These parameters are described in more detail in the
+[installation manual](files/CZII_Installation.pdf).
+
+Bytes 0-2: Table & Row
+
+Byte 3 : Configuration options
+
+<table>  
+  <tr>
+    <th colspan="8">Byte 3</th>
+  </tr>
+  <tr>
+    <th>Blower Style</th>
+    <th>Ignore Lat/HPT</th>
+    <th>Cool to Dehumidify</th>
+    <th>Humidify</th>
+    <th>Auto RH Adjust</th>
+    <th>Fan Mode</th>
+    <th>Fan (G) On with W</th>
+    <th>Zoning</th>
+  </tr>
+  <tr>
+    <td>0 = Constant Speed, 1 = Variable Speed</td>
+    <td>0 = Off, 1 = On</td>
+    <td>0 = Off, 1 = On</td>
+    <td>0 = When Heating, 1 = Always</td>
+    <td>0 = Off, 1 = On</td>
+    <td>0 = Auto, 1 = Always On</td>
+    <td>0 = Off, 1 = On</td>
+    <td>0 = Enabled, 1 = Disabled</td>
+  </tr>
+</table>
+
+Byte 4 : Clean Filter Timer (multiply by 400 to get number of hours)
+
+Byte 5 : Aux Heat Lockout (multiply by 5 to get degrees)
+
+Byte 6 : Dual Fuel Crossover (multiply by 5 to get degrees)
+
+Byte 10 : Deadband Setting
+
+Byte 11 : Heat Shutdown
+
+Byte 12-13 : Outdoor Air Offset in 2s complement format (0.5 = +5, 0.0 = 0, 255.255 = -1, 255.251 = -5)
+
+Byte 14 : Fan Operation (0 = Normal, 75 = Auto when Zone 1 SLEEP)
 
 ### Row 18
     1.0  8.0  3   0.0.11  0.1.18.                                             
@@ -276,6 +447,22 @@ Byte 4,5,6 : Hour, Minute, Seconds
 ### Row 19
     1.0  8.0  3   0.0.11  0.1.19.                                             
     8.0  1.0  19  0.0.6   0.1.19.0.0.0.0.0.0.0.0.0.0.0.0.0.22.0.0.          
+
+Bytes 0-2: Table & Row
+
+Byte 4 : TimeGuard Timer (multiply by 15 to get number of seconds)
+
+Byte 5 : Y1 Cycle Timer (multiply by 15 to get number of seconds)
+
+Byte 6 : Y2 Cycle Timer (multiply by 15 to get number of seconds)
+
+Byte 7 : W1 Cycle Timer (multiply by 15 to get number of seconds)
+
+Byte 8 : W2 Cycle Timer (multiply by 15 to get number of seconds)
+
+Byte 9 : Staging Timer (multiply by 15 to get number of seconds)
+
+Byte 10 : Minimum On Timer (multiply by 15 to get number of seconds)
 
 ### Row 20
     1.0  8.0  3   0.0.11  0.1.20.                                            
@@ -331,6 +518,10 @@ Bytes 11,12 : Unknown
     1.0  8.0  3   0.0.11  0.1.31.                                             
     8.0  1.0  8   0.0.6   0.1.31.0.0.0.0.120.                                 
 
+Bytes 0-2: Table & Row
+
+Byte 7: Auto Changeover Time. Divide by 4 to get number of minutes.
+
 ### Row 32
     1.0  8.0  3   0.0.11  0.1.32.                                             
     8.0  1.0  7   0.0.6   0.1.32.128.0.0.128.                                
@@ -343,3 +534,60 @@ Bytes 11,12 : Unknown
     1.0  8.0  3   0.0.11  0.1.34.                                             
     8.0  1.0  5   0.0.6   0.1.34.55.120.                                      
 
+## Table 10
+
+Table 10 holds the schedules on the Zone 1 Master (Address = 1). You
+can query or change the schedules using this table.
+
+There is one row per zone per day, for a total of 56 rows:
+
+* Row 1 (0.10.1) : Zone 1 - Sunday
+* Row 2 (0.10.2) : Zone 1 - Monday
+* ...
+* Row 7 (0.10.7) : Zone 1 - Saturday
+* Row 8 (0.10.8) : Zone 2 - Sunday
+* Row 9 (0.10.9) : Zone 2 - Monday
+* ...
+* Row 14 (0.10.14) : Zone 2 - Saturday
+* Row 15 (0.10.15) : Zone 3 - Sunday
+* Row 16 (0.10.16) : Zone 3 - Monday
+* ...
+* Row 21 (0.10.21) : Zone 3 - Saturday
+
+etc. There are four different daily programs, called Wake, Day, Eve,
+and Sleep. Each row holds the start time and setpoints for each
+program. The format of each row is the same:
+
+Bytes 0-2: Table & Row
+
+Byte 3 : Wake hour
+
+Byte 4 : Day hour
+
+Byte 5 : Eve hour
+
+Byte 6 : Sleep hour
+
+Byte 7 : Wake minute (use only 0, 15, 30, or 45)
+
+Byte 8 : Day minute
+
+Byte 9 : Eve minute
+
+Byte 10 : Sleep minute
+
+Byte 11 : Wake heat setpoint, or 196 for OUT
+
+Byte 12 : Day heat setpoint, or 188 for OUT
+
+Byte 13 : Eve heat setpoint, or 196 for OUT
+
+Byte 14 : Sleep heat setpoint, or 188 for OUT
+
+Byte 15 : Wake cool setpoint
+
+Byte 16 : Day cool setpoint
+
+Byte 17 : Eve cool setpoint
+
+Byte 18 : Sleep cool setpoint
