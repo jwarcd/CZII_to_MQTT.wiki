@@ -242,9 +242,9 @@ Byte 3-4 : Unknown
 Bytes 5 and 6:  Zone 1 Temperature
 The bytes (4.98) represent the outside temperature.  To get deg F convert the two bytes (2s compliment format) into decimal and divide by 16.
 
-Byte 7 : Zone 1 Humidity
+Byte 7 : Humidify setpoint (adjusted, if Auto RH Adjust is on)
 
-Byte 7-13 : Unknown
+Byte 8-13 : Unknown
 
 Byte 14-15 : Seems to be a time value. High byte is Minutes, low byte is seconds. 
 
@@ -266,14 +266,14 @@ Bytes 0-2: Table & Row
 
 Byte 3 : Same as row 17, byte 3?
 
-Byte 4 : Humidify setpoint
+Byte 4 : Humidify setpoint (adjusted, if Auto RH Adjust is on)
 
-Byte 6 : Outside humidity
+Byte 5 : Dehumidify setpoint
+
+Byte 6 : Zone 1 Humidity
 
 Bytes 8-9 : Outside temperature? To get deg F convert the two bytes
 (2s compliment format) into decimal and divide by 16.
-
-Byte 13 : Dehumidify setpoint
 
 ### Row 10
     1.0  8.0  3   0.0.11  0.1.10.                                            
