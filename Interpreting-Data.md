@@ -94,11 +94,16 @@ Zone 1 write to Zone 9 configuration info:
 
 Bytes 0-2: Table & Row
 
-Byte 3 : Bit mask of furnace state?
+Byte 3 : Bit mask of operating state
 
     Fan Off                  (128) (80) (1000 0000)
     Fan On                   (160) (A0) (1010 0000)
     Fan On, Heat Pump On     (161) (A1) (1010 0001)
+    Fan On, Aux Heat On      (173) (AD) (1010 1101)
+    Fan On, A/C On           (177) (B1) (1011 0001)
+
+Note: Aux heat might come on briefly while defrosting, but otherwise,
+the use of aux heat might indicate that the heat pump isn't working.
 
 <table>  
   <tr>
