@@ -315,8 +315,8 @@ currently using a temporary setpoint. They will keep this temporary
 setpoint until the next scheduled change, and then automatically
 resume the pre-programmed schedule. Each bit is set to 0 normally, or
 1 if the corresponding zone is using a temporary setpoint. If ALL mode
-is in effect, the Zone 1 setting applies to all zones, and the other
-bits are ignored.
+is in effect, the ALL-zone setting (see byte 15) applies to all zones,
+and the other bits are ignored.
 
 <table>
   <tr>
@@ -347,14 +347,15 @@ bits are ignored.
 Byte 10 : HOLD mode bitmask. Exactly the same semantics as byte 9, but
 for HOLD mode. When a zone is in HOLD mode, it will ignore all
 scheduled changes and keep the current setpoint forever. As before, if
-ALL mode is in effect, the Zone 1 setting applies to all zones, and
+ALL mode is in effect, the ALL-zone setting applies to all zones, and
 the other bits are ignored.
 
 Byte 12 : OUT mode bitmask. Exactly the same again, but for OUT mode.
 When a zone is in OUT mode, the display shows "--" and it uses heating
 and cooling setpoints of 60 and 85, respectively.
 
-Byte 15 : ALL mode: 1 = ALL mode (zone 1 setpoints are used for all zones), 0 = Normal
+Byte 15 : ALL mode: 0 = Normal, or any zone number (1-8) = ALL mode
+(that zone's setpoints are used for all zones).
 
 ### Row 13
     1.0  8.0  3   0.0.11  0.1.13.                                            
