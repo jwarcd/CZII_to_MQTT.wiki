@@ -247,7 +247,7 @@ Byte 3-4 : Unknown
 Bytes 5 and 6:  Zone 1 Temperature
 The bytes (4.98) represent the outside temperature.  To get deg F convert the two bytes (2s compliment format) into decimal and divide by 16.
 
-Byte 7 : Humidify setpoint (adjusted, if Auto RH Adjust is on)
+Byte 7 : Zone 1 Humidity
 
 Byte 8-13 : Unknown
 
@@ -271,11 +271,19 @@ Bytes 0-2: Table & Row
 
 Byte 3 : Same as row 17, byte 3?
 
-Byte 4 : Humidify setpoint (adjusted, if Auto RH Adjust is on)
+Byte 4 : Zone 1 Humidity
 
-Byte 5 : Dehumidify setpoint
+Byte 5 : Humidifying mode. Possible values are: 0 = Normal, 1 = FAN
+icon, 2 = AUTO icon, 3 = both FAN and AUTO icons, 4 = OFF. See pages
+13-14 of the [installation manual](files/CZII_Installation.pdf) or
+pages 17-18 of the [owner's guide](files/CZII_Manual.pdf) for an
+explanation of the different humidifying modes.
 
-Byte 6 : Zone 1 Humidity
+Byte 6 : Humidify setpoint (manual) - used when humidifying in Normal
+or FAN mode
+
+Byte 7 : Humidify setpoint (automatic, based on Auto RH Adjust) - used
+when humidifying in AUTO or FAN+AUTO mode
 
 Bytes 8-9 : Outside temperature? To get deg F convert the two bytes
 (2s compliment format) into decimal and divide by 16.
